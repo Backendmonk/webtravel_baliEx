@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Destinasi — Jejak Nusantara</title>
+<meta name="description" content="Jelajahi paket perjalanan Jejak Nusantara ke Raja Ampat, Labuan Bajo, Bromo, Toraja, Sumba, dan Wakatobi.">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ocean: { DEFAULT:'#0B3D3A', light:'#144F49' },
+          sand: '#F6EFE2',
+          coral: '#E1512F',
+          gold: '#C9973B',
+          ink: '#17221F',
+          paper: '#FFFDF8'
+        },
+        fontFamily: {
+          display: ['Fraunces','serif'],
+          mono2: ['Space Mono','monospace']
+        }
+      }
+    }
+  }
+</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-paper text-ink antialiased">
+
+<!-- ===================== HEADER ===================== -->
+<header id="site-header" class="fixed top-0 inset-x-0 z-50 bg-ocean/95 backdrop-blur-sm transition-shadow">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2 text-paper">
+      <span class="font-display text-2xl tracking-tight">Jejak<span class="text-gold">Nusantara</span></span>
+    </a>
+    <nav class="hidden md:flex items-center gap-9 font-mono2 text-xs uppercase tracking-widest text-paper/90">
+      <a href="index.html" class="nav-link">Beranda</a>
+      <a href="destinasi.html" class="nav-link active">Destinasi</a>
+      <a href="kontak.html" class="nav-link">Kontak</a>
+    </nav>
+    <a href="kontak.html" class="hidden md:inline-flex items-center gap-2 bg-coral text-paper font-mono2 text-xs uppercase tracking-widest px-5 py-2.5 rounded-full hover:bg-gold transition-colors">
+      Pesan Sekarang
+    </a>
+    <button id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden text-paper p-2">
+      <svg id="icon-open" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div id="mobile-menu" class="hidden md:hidden bg-ocean border-t border-paper/10 px-5 py-5 flex flex-col gap-4 font-mono2 text-sm uppercase tracking-widest text-paper/90">
+    <a href="index.html">Beranda</a>
+    <a href="destinasi.html">Destinasi</a>
+    <a href="kontak.html">Kontak</a>
+    <a href="kontak.html" class="inline-flex justify-center bg-coral text-paper px-5 py-2.5 rounded-full">Pesan Sekarang</a>
+  </div>
+</header>
+
+<!-- ===================== HERO KECIL ===================== -->
+<section class="bg-ocean text-paper pt-36 pb-16">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 reveal">
+    <p class="font-mono2 text-gold text-xs uppercase tracking-[0.3em] mb-4">Katalog perjalanan</p>
+    <h1 class="font-display text-4xl md:text-6xl max-w-2xl">Pilih pulau, kami susun ceritanya.</h1>
+    <p class="mt-5 text-paper/70 max-w-lg">Enam rute pilihan dari ujung barat hingga timur Nusantara — masing-masing dirancang bersama warga lokal.</p>
+  </div>
+</section>
+
+<!-- ===================== FILTER ===================== -->
+<section class="bg-sand sticky top-20 z-30 border-b border-ink/10">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-5 flex gap-3 overflow-x-auto no-scrollbar">
+    <button data-filter="semua" class="shrink-0 bg-ocean text-white font-mono2 text-xs uppercase tracking-widest px-5 py-2.5 rounded-full transition-colors">Semua</button>
+    <button data-filter="sunda-kecil" class="shrink-0 bg-white text-ink font-mono2 text-xs uppercase tracking-widest px-5 py-2.5 rounded-full transition-colors">Nusa Tenggara</button>
+    <button data-filter="papua" class="shrink-0 bg-white text-ink font-mono2 text-xs uppercase tracking-widest px-5 py-2.5 rounded-full transition-colors">Papua</button>
+    <button data-filter="jawa" class="shrink-0 bg-white text-ink font-mono2 text-xs uppercase tracking-widest px-5 py-2.5 rounded-full transition-colors">Jawa</button>
+    <button data-filter="sulawesi" class="shrink-0 bg-white text-ink font-mono2 text-xs uppercase tracking-widest px-5 py-2.5 rounded-full transition-colors">Sulawesi</button>
+  </div>
+</section>
+
+<!-- ===================== GRID DESTINASI ===================== -->
+<section class="max-w-7xl mx-auto px-5 sm:px-8 py-16">
+  <div class="grid md:grid-cols-3 gap-8">
+
+    <!-- Raja Ampat -->
+    <article data-region="papua" class="reveal group relative rounded-2xl overflow-hidden bg-ocean text-paper flex flex-col">
+      <div class="h-56 overflow-hidden relative">
+        <img src="https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=800&auto=format&fit=crop" alt="Perairan Raja Ampat" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+        <div class="absolute top-4 right-4 stamp text-gold bg-ocean/70 w-16 h-16 text-[0.5rem] rotate-6">RJA-01</div>
+      </div>
+      <div class="p-6 flex flex-col flex-1">
+        <p class="font-mono2 text-[0.65rem] uppercase tracking-widest text-gold mb-1">Papua Barat Daya</p>
+        <h3 class="font-display text-2xl mb-2">Raja Ampat</h3>
+        <p class="text-paper/70 text-sm flex-1">Snorkeling di Coral Triangle, homestay atas laut, dan berlayar antar-gugusan karst.</p>
+        <div class="flex items-center justify-between mt-5 pt-5 border-t border-paper/10 font-mono2 text-xs">
+          <span class="text-paper/60">5 Hari 4 Malam</span>
+          <span class="text-gold text-base">Rp 8.900K</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Labuan Bajo -->
+    <article data-region="sunda-kecil" class="reveal group relative rounded-2xl overflow-hidden bg-ocean text-paper flex flex-col">
+      <div class="h-56 overflow-hidden relative">
+        <img src="https://images.unsplash.com/photo-1602081957921-9137a5d6eaee?q=80&w=800&auto=format&fit=crop" alt="Perbukitan Labuan Bajo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+        <div class="absolute top-4 right-4 stamp text-gold bg-ocean/70 w-16 h-16 text-[0.5rem] -rotate-6">LBJ-02</div>
+      </div>
+      <div class="p-6 flex flex-col flex-1">
+        <p class="font-mono2 text-[0.65rem] uppercase tracking-widest text-gold mb-1">Nusa Tenggara Timur</p>
+        <h3 class="font-display text-2xl mb-2">Labuan Bajo & Komodo</h3>
+        <p class="text-paper/70 text-sm flex-1">Trekking bersama komodo liar, phinisi ke Pink Beach, dan sunrise di Padar.</p>
+        <div class="flex items-center justify-between mt-5 pt-5 border-t border-paper/10 font-mono2 text-xs">
+          <span class="text-paper/60">4 Hari 3 Malam</span>
+          <span class="text-gold text-base">Rp 6.500K</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Bromo -->
+    <article data-region="jawa" class="reveal group relative rounded-2xl overflow-hidden bg-ocean text-paper flex flex-col">
+      <div class="h-56 overflow-hidden relative">
+        <img src="https://images.unsplash.com/photo-1512100356356-de1b84283e18?q=80&w=800&auto=format&fit=crop" alt="Matahari terbit di Bromo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+        <div class="absolute top-4 right-4 stamp text-gold bg-ocean/70 w-16 h-16 text-[0.5rem] rotate-3">BRM-03</div>
+      </div>
+      <div class="p-6 flex flex-col flex-1">
+        <p class="font-mono2 text-[0.65rem] uppercase tracking-widest text-gold mb-1">Jawa Timur</p>
+        <h3 class="font-display text-2xl mb-2">Bromo Tengger</h3>
+        <p class="text-paper/70 text-sm flex-1">Mendaki lautan pasir sebelum subuh, disambut kabut dan cahaya pertama di Penanjakan.</p>
+        <div class="flex items-center justify-between mt-5 pt-5 border-t border-paper/10 font-mono2 text-xs">
+          <span class="text-paper/60">2 Hari 1 Malam</span>
+          <span class="text-gold text-base">Rp 1.850K</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Toraja -->
+    <article data-region="sulawesi" class="reveal group relative rounded-2xl overflow-hidden bg-ocean text-paper flex flex-col">
+      <div class="h-56 overflow-hidden relative">
+        <img src="https://images.unsplash.com/photo-1596386461350-326ccb383e9f?q=80&w=800&auto=format&fit=crop" alt="Rumah adat Tongkonan Toraja" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+        <div class="absolute top-4 right-4 stamp text-gold bg-ocean/70 w-16 h-16 text-[0.5rem] rotate-6">TRJ-04</div>
+      </div>
+      <div class="p-6 flex flex-col flex-1">
+        <p class="font-mono2 text-[0.65rem] uppercase tracking-widest text-gold mb-1">Sulawesi Selatan</p>
+        <h3 class="font-display text-2xl mb-2">Tana Toraja</h3>
+        <p class="text-paper/70 text-sm flex-1">Menyusuri desa Tongkonan, mengenal ritual adat, dan trekking lembah hijau Batutumonga.</p>
+        <div class="flex items-center justify-between mt-5 pt-5 border-t border-paper/10 font-mono2 text-xs">
+          <span class="text-paper/60">3 Hari 2 Malam</span>
+          <span class="text-gold text-base">Rp 3.200K</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Sumba -->
+    <article data-region="sunda-kecil" class="reveal group relative rounded-2xl overflow-hidden bg-ocean text-paper flex flex-col">
+      <div class="h-56 overflow-hidden relative">
+        <img src="https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?q=80&w=800&auto=format&fit=crop" alt="Padang sabana di Sumba" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+        <div class="absolute top-4 right-4 stamp text-gold bg-ocean/70 w-16 h-16 text-[0.5rem] -rotate-3">SMB-05</div>
+      </div>
+      <div class="p-6 flex flex-col flex-1">
+        <p class="font-mono2 text-[0.65rem] uppercase tracking-widest text-gold mb-1">Nusa Tenggara Timur</p>
+        <h3 class="font-display text-2xl mb-2">Sumba Barat</h3>
+        <p class="text-paper/70 text-sm flex-1">Berkuda di sabana Waikabubak, mengunjungi kampung megalitik, dan pantai Weekuri yang sunyi.</p>
+        <div class="flex items-center justify-between mt-5 pt-5 border-t border-paper/10 font-mono2 text-xs">
+          <span class="text-paper/60">4 Hari 3 Malam</span>
+          <span class="text-gold text-base">Rp 5.400K</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Wakatobi -->
+    <article data-region="sulawesi" class="reveal group relative rounded-2xl overflow-hidden bg-ocean text-paper flex flex-col">
+      <div class="h-56 overflow-hidden relative">
+        <img src="https://images.unsplash.com/photo-1516748662826-a2e02fea637e?q=80&w=800&auto=format&fit=crop" alt="Terumbu karang Wakatobi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+        <div class="absolute top-4 right-4 stamp text-gold bg-ocean/70 w-16 h-16 text-[0.5rem] rotate-2">WKT-06</div>
+      </div>
+      <div class="p-6 flex flex-col flex-1">
+        <p class="font-mono2 text-[0.65rem] uppercase tracking-widest text-gold mb-1">Sulawesi Tenggara</p>
+        <h3 class="font-display text-2xl mb-2">Wakatobi</h3>
+        <p class="text-paper/70 text-sm flex-1">Diving di taman nasional bawah laut, tinggal bersama suku Bajo di rumah panggung.</p>
+        <div class="flex items-center justify-between mt-5 pt-5 border-t border-paper/10 font-mono2 text-xs">
+          <span class="text-paper/60">5 Hari 4 Malam</span>
+          <span class="text-gold text-base">Rp 7.750K</span>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ===================== CTA ===================== -->
+<section class="bg-coral text-paper py-20">
+  <div class="max-w-4xl mx-auto px-5 sm:px-8 text-center reveal">
+    <h2 class="font-display text-3xl md:text-4xl mb-5">Tidak menemukan rute yang pas?</h2>
+    <p class="text-paper/85 mb-8 max-w-xl mx-auto">Kami bisa merancang itinerary khusus sesuai minat dan waktu kamu — cukup ceritakan pulau impianmu.</p>
+    <a href="kontak.html" class="inline-flex items-center gap-2 bg-paper text-coral font-semibold px-8 py-4 rounded-full hover:bg-ocean hover:text-paper transition-colors">Rancang Itinerary Khusus</a>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="bg-ocean text-paper/70">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-14 grid md:grid-cols-4 gap-10">
+    <div>
+      <span class="font-display text-xl text-paper">Jejak<span class="text-gold">Nusantara</span></span>
+      <p class="mt-3 text-sm">Merancang jelajah pulau-pulau tersembunyi Indonesia sejak 2016.</p>
+    </div>
+    <div>
+      <h4 class="font-mono2 text-xs uppercase tracking-widest text-paper mb-4">Navigasi</h4>
+      <ul class="space-y-2 text-sm">
+        <li><a href="index.html" class="hover:text-gold">Beranda</a></li>
+        <li><a href="destinasi.html" class="hover:text-gold">Destinasi</a></li>
+        <li><a href="kontak.html" class="hover:text-gold">Kontak</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-mono2 text-xs uppercase tracking-widest text-paper mb-4">Kontak</h4>
+      <ul class="space-y-2 text-sm">
+        <li>hai@jejaknusantara.id</li>
+        <li>+62 812 3456 7890</li>
+        <li>Denpasar, Bali</li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-mono2 text-xs uppercase tracking-widest text-paper mb-4">Ikuti Kami</h4>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#" class="hover:text-gold">Instagram</a></li>
+        <li><a href="#" class="hover:text-gold">TikTok</a></li>
+        <li><a href="#" class="hover:text-gold">YouTube</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ticket-edge text-paper/30 max-w-7xl mx-auto"></div>
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-6 text-xs font-mono2 flex flex-wrap justify-between gap-2">
+    <span>© <span id="year"></span> Jejak Nusantara. Semua hak dilindungi.</span>
+    <span>Dibuat dengan ♥ untuk pulau-pulau Nusantara</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Mono:wght@400;700&display=swap');
+
+:root{
+  --ocean:#0B3D3A;
+  --ocean-light:#144F49;
+  --sand:#F6EFE2;
+  --coral:#E1512F;
+  --gold:#C9973B;
+  --ink:#17221F;
+  --paper:#FFFDF8;
+}
+
+*{ -webkit-tap-highlight-color: transparent; }
+
+html{ scroll-behavior:smooth; }
+
+body{
+  font-family:'Plus Jakarta Sans', sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+}
+
+.font-display{ font-family:'Fraunces', serif; }
+.font-mono{ font-family:'Space Mono', monospace; }
+
+/* ===== Trusted-driver permit stamp motif ===== */
+.stamp{
+  position:relative;
+  border:2px solid currentColor;
+  border-radius:50%;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-family:'Space Mono', monospace;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  line-height:1.15;
+}
+.stamp::before{
+  content:"";
+  position:absolute;
+  inset:6px;
+  border:1px dashed currentColor;
+  border-radius:50%;
+  opacity:.55;
+}
+.stamp-rough{
+  filter: url(#roughen);
+}
+
+/* ===== Ticket / boarding-pass dashed divider ===== */
+.ticket-edge{
+  position:relative;
+  height:2px;
+  background-image: repeating-linear-gradient(90deg, currentColor 0 10px, transparent 10px 20px);
+  opacity:.35;
+}
+.ticket-notch::before,
+.ticket-notch::after{
+  content:"";
+  position:absolute;
+  width:28px; height:28px;
+  background:var(--paper);
+  border-radius:50%;
+  top:50%; transform:translateY(-50%);
+}
+.ticket-notch::before{ left:-14px; }
+.ticket-notch::after{ right:-14px; }
+
+/* Perforated card edge for destination cards */
+.perforated{
+  position:relative;
+}
+.perforated::after{
+  content:"";
+  position:absolute;
+  left:0; right:0; bottom:88px;
+  height:0;
+  border-bottom:2px dashed rgba(255,255,255,.5);
+}
+
+/* ===== Reveal on scroll ===== */
+.reveal{
+  opacity:0;
+  transform:translateY(18px);
+  transition:opacity .7s ease, transform .7s ease;
+}
+.reveal.is-visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ===== Custom scrollbar for horizontal strips ===== */
+.no-scrollbar::-webkit-scrollbar{ display:none; }
+.no-scrollbar{ -ms-overflow-style:none; scrollbar-width:none; }
+
+/* ===== Nav underline ===== */
+.nav-link{ position:relative; }
+.nav-link::after{
+  content:"";
+  position:absolute; left:0; bottom:-6px;
+  width:0; height:2px;
+  background:var(--gold);
+  transition:width .25s ease;
+}
+.nav-link:hover::after, .nav-link.active::after{ width:100%; }
+
+/* ===== Focus visibility ===== */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:3px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce){
+  .reveal{ transition:none; opacity:1; transform:none; }
+  html{ scroll-behavior:auto; }
+}
+
+/* Compass rotating slowly */
+@keyframes spin-slow{ to{ transform:rotate(360deg); } }
+.animate-spin-slow{ animation: spin-slow 18s linear infinite; }
+
+/* Marquee for route strip */
+@keyframes marquee{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+.animate-marquee{ animation: marquee 28s linear infinite; }

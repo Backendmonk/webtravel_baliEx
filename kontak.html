@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kontak — Jejak Nusantara</title>
+<meta name="description" content="Hubungi Jejak Nusantara untuk konsultasi gratis dan rancang itinerary perjalananmu ke pulau-pulau Indonesia.">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ocean: { DEFAULT:'#0B3D3A', light:'#144F49' },
+          sand: '#F6EFE2',
+          coral: '#E1512F',
+          gold: '#C9973B',
+          ink: '#17221F',
+          paper: '#FFFDF8'
+        },
+        fontFamily: {
+          display: ['Fraunces','serif'],
+          mono2: ['Space Mono','monospace']
+        }
+      }
+    }
+  }
+</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-paper text-ink antialiased">
+
+<!-- ===================== HEADER ===================== -->
+<header id="site-header" class="fixed top-0 inset-x-0 z-50 bg-ocean/95 backdrop-blur-sm transition-shadow">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2 text-paper">
+      <span class="font-display text-2xl tracking-tight">Jejak<span class="text-gold">Nusantara</span></span>
+    </a>
+    <nav class="hidden md:flex items-center gap-9 font-mono2 text-xs uppercase tracking-widest text-paper/90">
+      <a href="index.html" class="nav-link">Beranda</a>
+      <a href="destinasi.html" class="nav-link">Destinasi</a>
+      <a href="kontak.html" class="nav-link active">Kontak</a>
+    </nav>
+    <a href="kontak.html" class="hidden md:inline-flex items-center gap-2 bg-coral text-paper font-mono2 text-xs uppercase tracking-widest px-5 py-2.5 rounded-full hover:bg-gold transition-colors">
+      Pesan Sekarang
+    </a>
+    <button id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden text-paper p-2">
+      <svg id="icon-open" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div id="mobile-menu" class="hidden md:hidden bg-ocean border-t border-paper/10 px-5 py-5 flex flex-col gap-4 font-mono2 text-sm uppercase tracking-widest text-paper/90">
+    <a href="index.html">Beranda</a>
+    <a href="destinasi.html">Destinasi</a>
+    <a href="kontak.html">Kontak</a>
+    <a href="kontak.html" class="inline-flex justify-center bg-coral text-paper px-5 py-2.5 rounded-full">Pesan Sekarang</a>
+  </div>
+</header>
+
+<!-- ===================== HERO KECIL ===================== -->
+<section class="bg-ocean text-paper pt-36 pb-16">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 reveal">
+    <p class="font-mono2 text-gold text-xs uppercase tracking-[0.3em] mb-4">Mari mengobrol</p>
+    <h1 class="font-display text-4xl md:text-6xl max-w-2xl">Cerita perjalananmu dimulai dari sini.</h1>
+    <p class="mt-5 text-paper/70 max-w-lg">Isi formulir di bawah, atau hubungi kami langsung — tim kami balas dalam 24 jam kerja.</p>
+  </div>
+</section>
+
+<!-- ===================== FORM + INFO ===================== -->
+<section class="max-w-7xl mx-auto px-5 sm:px-8 py-20">
+  <div class="grid md:grid-cols-12 gap-14">
+
+    <!-- Info kontak -->
+    <div class="md:col-span-4 reveal">
+      <div class="stamp stamp-rough text-coral w-40 h-40 -rotate-6 mb-10">
+        <div class="px-3">
+          <div class="text-[0.55rem] tracking-[0.2em]">BALAS DALAM</div>
+          <div class="font-display text-2xl italic my-1">24 Jam</div>
+          <div class="text-[0.55rem] tracking-[0.2em]">HARI KERJA</div>
+        </div>
+      </div>
+
+      <ul class="space-y-7">
+        <li class="flex gap-4">
+          <span class="font-mono2 text-gold text-xs mt-1">EMAIL</span>
+          <div>
+            <p class="font-display text-lg">hai@jejaknusantara.id</p>
+            <p class="text-sm text-ink/60">Untuk pertanyaan umum & kemitraan</p>
+          </div>
+        </li>
+        <li class="flex gap-4">
+          <span class="font-mono2 text-gold text-xs mt-1">WA</span>
+          <div>
+            <p class="font-display text-lg">+62 812 3456 7890</p>
+            <p class="text-sm text-ink/60">Respons tercepat, 08.00–20.00 WITA</p>
+          </div>
+        </li>
+        <li class="flex gap-4">
+          <span class="font-mono2 text-gold text-xs mt-1">KANTOR</span>
+          <div>
+            <p class="font-display text-lg">Jl. Danau Tamblingan No. 12, Sanur</p>
+            <p class="text-sm text-ink/60">Denpasar, Bali, Indonesia</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Form -->
+    <div class="md:col-span-8 reveal">
+      <div class="bg-sand rounded-2xl p-7 md:p-10 relative">
+
+        <form id="contact-form" class="space-y-6" novalidate>
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div>
+              <label for="nama" class="font-mono2 text-xs uppercase tracking-widest text-ink/70">Nama lengkap</label>
+              <input id="nama" name="nama" type="text" required
+                class="mt-2 w-full bg-paper border border-ink/15 rounded-lg px-4 py-3 focus:border-coral transition-colors">
+              <p data-error-for="nama" class="hidden text-coral text-xs mt-1.5">Nama wajib diisi.</p>
+            </div>
+            <div>
+              <label for="email" class="font-mono2 text-xs uppercase tracking-widest text-ink/70">Email</label>
+              <input id="email" name="email" type="email" required
+                class="mt-2 w-full bg-paper border border-ink/15 rounded-lg px-4 py-3 focus:border-coral transition-colors">
+              <p data-error-for="email" class="hidden text-coral text-xs mt-1.5">Email wajib diisi.</p>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div>
+              <label for="destinasi" class="font-mono2 text-xs uppercase tracking-widest text-ink/70">Destinasi diminati</label>
+              <select id="destinasi" name="destinasi"
+                class="mt-2 w-full bg-paper border border-ink/15 rounded-lg px-4 py-3 focus:border-coral transition-colors">
+                <option>Raja Ampat</option>
+                <option>Labuan Bajo & Komodo</option>
+                <option>Bromo Tengger</option>
+                <option>Tana Toraja</option>
+                <option>Sumba Barat</option>
+                <option>Wakatobi</option>
+                <option>Belum tahu, mau konsultasi</option>
+              </select>
+            </div>
+            <div>
+              <label for="jumlah" class="font-mono2 text-xs uppercase tracking-widest text-ink/70">Jumlah peserta</label>
+              <input id="jumlah" name="jumlah" type="number" min="1" placeholder="Contoh: 2"
+                class="mt-2 w-full bg-paper border border-ink/15 rounded-lg px-4 py-3 focus:border-coral transition-colors">
+            </div>
+          </div>
+
+          <div>
+            <label for="pesan" class="font-mono2 text-xs uppercase tracking-widest text-ink/70">Ceritakan rencana perjalananmu</label>
+            <textarea id="pesan" name="pesan" rows="4" required placeholder="Tanggal keberangkatan, minat khusus, atau pertanyaan lain..."
+              class="mt-2 w-full bg-paper border border-ink/15 rounded-lg px-4 py-3 focus:border-coral transition-colors"></textarea>
+            <p data-error-for="pesan" class="hidden text-coral text-xs mt-1.5">Ceritakan sedikit rencanamu ya.</p>
+          </div>
+
+          <button type="submit" class="inline-flex items-center gap-2 bg-coral text-paper font-semibold px-8 py-3.5 rounded-full hover:bg-ocean transition-colors">
+            Kirim Pesan
+          </button>
+        </form>
+
+        <div id="form-success" class="hidden text-center py-10">
+          <div class="stamp text-ocean w-24 h-24 mx-auto mb-6 rotate-3 text-[0.55rem]">TERKIRIM</div>
+          <h3 class="font-display text-2xl mb-2">Pesan berhasil terkirim!</h3>
+          <p class="text-ink/60 max-w-sm mx-auto">Terima kasih, tim kami akan menghubungimu dalam 24 jam kerja untuk membahas rencana perjalananmu.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="bg-ocean text-paper py-20">
+  <div class="max-w-3xl mx-auto px-5 sm:px-8">
+    <p class="font-mono2 text-gold text-xs uppercase tracking-[0.3em] mb-3 reveal">Sering ditanyakan</p>
+    <h2 class="font-display text-4xl mb-10 reveal">Pertanyaan Umum</h2>
+
+    <div class="space-y-3">
+      <div class="reveal border border-paper/15 rounded-xl overflow-hidden">
+        <button data-faq-trigger class="w-full flex items-center justify-between text-left px-6 py-5 hover:bg-paper/5">
+          <span class="font-display text-lg">Apakah harga sudah termasuk tiket pesawat?</span>
+          <span data-faq-icon class="text-gold text-2xl leading-none transition-transform">+</span>
+        </button>
+        <div data-faq-panel style="max-height:0px;" class="overflow-hidden transition-all duration-300 px-6">
+          <p class="text-paper/70 pb-5">Belum. Harga paket mencakup akomodasi, transportasi lokal, pemandu, dan aktivitas di destinasi. Tiket pesawat menuju kota keberangkatan kami bantu carikan opsi terbaik.</p>
+        </div>
+      </div>
+
+      <div class="reveal border border-paper/15 rounded-xl overflow-hidden">
+        <button data-faq-trigger class="w-full flex items-center justify-between text-left px-6 py-5 hover:bg-paper/5">
+          <span class="font-display text-lg">Berapa maksimal peserta dalam satu rombongan?</span>
+          <span data-faq-icon class="text-gold text-2xl leading-none transition-transform">+</span>
+        </button>
+        <div data-faq-panel style="max-height:0px;" class="overflow-hidden transition-all duration-300 px-6">
+          <p class="text-paper/70 pb-5">Maksimal 8 orang per keberangkatan agar pengalaman tetap personal dan interaksi dengan warga lokal lebih dekat. Trip privat untuk keluarga atau grup besar juga tersedia.</p>
+        </div>
+      </div>
+
+      <div class="reveal border border-paper/15 rounded-xl overflow-hidden">
+        <button data-faq-trigger class="w-full flex items-center justify-between text-left px-6 py-5 hover:bg-paper/5">
+          <span class="font-display text-lg">Bagaimana kebijakan pembatalan?</span>
+          <span data-faq-icon class="text-gold text-2xl leading-none transition-transform">+</span>
+        </button>
+        <div data-faq-panel style="max-height:0px;" class="overflow-hidden transition-all duration-300 px-6">
+          <p class="text-paper/70 pb-5">Pembatalan lebih dari 14 hari sebelum keberangkatan dikenakan potongan 20%. Kurang dari itu, dana bisa dialihkan ke jadwal keberangkatan lain tanpa biaya tambahan.</p>
+        </div>
+      </div>
+
+      <div class="reveal border border-paper/15 rounded-xl overflow-hidden">
+        <button data-faq-trigger class="w-full flex items-center justify-between text-left px-6 py-5 hover:bg-paper/5">
+          <span class="font-display text-lg">Apakah bisa membuat itinerary khusus?</span>
+          <span data-faq-icon class="text-gold text-2xl leading-none transition-transform">+</span>
+        </button>
+        <div data-faq-panel style="max-height:0px;" class="overflow-hidden transition-all duration-300 px-6">
+          <p class="text-paper/70 pb-5">Tentu. Sebutkan minat, durasi, dan anggaranmu lewat formulir di atas — tim kami akan menyusun opsi itinerary yang disesuaikan tanpa biaya konsultasi.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="bg-ocean text-paper/70 border-t border-paper/10">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-14 grid md:grid-cols-4 gap-10">
+    <div>
+      <span class="font-display text-xl text-paper">Jejak<span class="text-gold">Nusantara</span></span>
+      <p class="mt-3 text-sm">Merancang jelajah pulau-pulau tersembunyi Indonesia sejak 2016.</p>
+    </div>
+    <div>
+      <h4 class="font-mono2 text-xs uppercase tracking-widest text-paper mb-4">Navigasi</h4>
+      <ul class="space-y-2 text-sm">
+        <li><a href="index.html" class="hover:text-gold">Beranda</a></li>
+        <li><a href="destinasi.html" class="hover:text-gold">Destinasi</a></li>
+        <li><a href="kontak.html" class="hover:text-gold">Kontak</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-mono2 text-xs uppercase tracking-widest text-paper mb-4">Kontak</h4>
+      <ul class="space-y-2 text-sm">
+        <li>hai@jejaknusantara.id</li>
+        <li>+62 812 3456 7890</li>
+        <li>Denpasar, Bali</li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-mono2 text-xs uppercase tracking-widest text-paper mb-4">Ikuti Kami</h4>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#" class="hover:text-gold">Instagram</a></li>
+        <li><a href="#" class="hover:text-gold">TikTok</a></li>
+        <li><a href="#" class="hover:text-gold">YouTube</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ticket-edge text-paper/30 max-w-7xl mx-auto"></div>
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-6 text-xs font-mono2 flex flex-wrap justify-between gap-2">
+    <span>© <span id="year"></span> Jejak Nusantara. Semua hak dilindungi.</span>
+    <span>Dibuat dengan ♥ untuk pulau-pulau Nusantara</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
